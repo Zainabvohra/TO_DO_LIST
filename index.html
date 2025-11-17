@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO APP</title>
+    <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgb(212, 132, 40);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container{
+            max-width: 400px;
+            margin: 80px auto;
+            background-color: rgb(234, 126, 126);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input-section{
+            display: flex;
+            justify-content: space-between;
+
+        }
+
+        #taskinput{
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+
+        }
+
+        button{
+            padding: 10px 15px;
+            background-color: rgb(9, 9, 0);
+            color: white;
+            border: none;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        button:hover{
+            background-color: rgb(164, 181, 12);
+        }
+
+        ul{
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+
+        }
+        li{
+            padding: 10px;
+            background-color: #f0c54f;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+        }
+        li.completed{
+            text-decoration: line-through;
+            color: gray;
+        }
+        .delete-btn{
+            background: red;
+            color: #eee;
+            border: none;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TO-DO LIST</h1>
+        <div class="input-section">
+            <input type="text" id="taskinput" placeholder="enter a new task.....">
+            <button onclick="addtask()">ADD</button>
+        </div>
+
+        <ul id="tasklist">
+
+        </ul>
+    </div>
+    <script>
+        window.onload = function (){
+            loadtask();
+        };
+
+        function addtask(){
+            const input = document.getElementById("taskinput");
+            const tasktext=input.value.trim();
+            if (tasktext==="") return 
+                const tasklist = document.getElementById("tasklist")
+                const li=document.createElement("li");
+                li.innerHTML =`
+                
+                <span onclick="togglecomplete(this)">${tasktext}</span>
+                <button class="delete-btn" onclick="deletetask(this)">DELETE</button>`;
+                tasklist.appendChild(li);
+                input.value="";
+                savetasks()
+            
+        }
+        function togglecomplete(e){
+            e.parentElement.classlist.toggle("completed")
+                savetasks()
+            
+        }
+
+        function deletetask(btn){
+            btn.parentElement.remove();
+            savetasks()
+        }
+        function savetasks(){
+            const tasks=document.getElementById("tasklist").innerHTML
+            localStorage.setItem("tasks",tasks)
+        }
+
+        function loadtask(){
+            const saved=localStorage.getItem("tasks")
+            if (saved) {
+                document.getElementById("tasklist").innerHTML=saved;
+            }
+        }
+    </script>
+</body>
+</html>
